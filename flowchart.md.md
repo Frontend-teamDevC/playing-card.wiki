@@ -26,22 +26,21 @@ flowchart TD
 ## War
 ```mermaid
 flowchart TD
-    Initilize[ゲームの初期化]
-    --> Start[ゲーム開始]
-    --> putField[手札から場にカードを1枚出す]
-    --> compareCard{カード強さを比較}
-    compareCard --> |win|addPlayerBox[プレイヤーがカードをゲット]
-    compareCard --> |lose|addEnemyBox[敵がカードをゲット]
-    compareCard --> |draw|checkEmptyDeck
-    addPlayerBox --> checkEmptyDeck
-    addEnemyBox --> checkEmptyDeck
-    checkEmptyDeck{デッキにカードは残っているか？} --> |はい|drawOne
-    checkEmptyDeck{デッキにカードは残っているか？} --> |いいえ|checkEmptyHand
-    drawOne[デッキからカードを１枚手札に加える] --> checkEmptyHand
-    checkEmptyHand{手札にカードは残っているか？} --> |はい|putField
-    checkEmptyHand{手札にカードは残っているか？} --> |いいえ|compareResult{所持しているカード枚数を比較}
-    compareResult --> |win|win[プレイヤーの勝利]
-    compareResult --> |lose|lose[プレイヤーの負け]
+    A[ゲームの初期化] --> B[ゲーム開始]
+    B --> C[手札から場にカードを1枚出す]
+    B --> D{カード強さを比較}
+    D --> |win|E[プレイヤーがカードをゲット]
+    D --> |lose|F[敵がカードをゲット]
+    D --> |draw|G
+    E --> G
+    F --> G
+    G{デッキにカードは残っているか？} --> |はい|H
+    G{デッキにカードは残っているか？} --> |いいえ|I
+    H[デッキからカードを１枚手札に加える] --> I
+    I{手札にカードは残っているか？} --> |はい|C
+    I{手札にカードは残っているか？} --> |いいえ|J{所持しているカード枚数を比較}
+    J --> |win|win[プレイヤーの勝利]
+    J --> |lose|lose[プレイヤーの負け]
 ```
 
 ## Poker
