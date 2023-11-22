@@ -26,25 +26,7 @@ flowchart TD
 ## War
 ```mermaid
 flowchart TD
-    initilize[ゲームの初期化] 
-    --> Start[ゲーム開始]
-    --> putField[手札から場にカードを1枚出す]
-    --> compareCard{カード強さを比較}
-    compareCard --> |win|addPlayerBox[プレイヤーがカードをゲット]
-    compareCard --> |lose|addEnemyBox[敵がカードをゲット]
-    compareCard --> |draw|checkEmptyDeck
-    addPlayerBox --> checkEmptyDeck
-    addEnemyBox --> checkEmptyDeck
-    checkEmptyDeck{デッキにカードは残っているか？} --> |はい|drawOne
-    checkEmptyDeck{デッキにカードは残っているか？} --> |いいえ|checkEmptyHand
-
-    drawOne[デッキからカードを１枚手札に加える] --> checkEmptyHand
-
-    checkEmptyHand{手札にカードは残っているか？} --> |はい|putField
-    checkEmptyHand{手札にカードは残っているか？} --> |いいえ|compareResult{所持しているカード枚数を比較}
-
-    compareResult --> |win|win[プレイヤーの勝利]
-    compareResult --> |lose|lose[プレイヤーの負け]
+    Start --> Stop
 ```
 
 ## Poker
