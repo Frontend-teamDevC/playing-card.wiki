@@ -26,7 +26,7 @@ flowchart TD
 ## War
 ```mermaid
 flowchart TD
-    initilize[ゲームの初期化]
+    Initilize[ゲームの初期化]
     --> Start[ゲーム開始]
     --> putField[手札から場にカードを1枚出す]
     --> compareCard{カード強さを比較}
