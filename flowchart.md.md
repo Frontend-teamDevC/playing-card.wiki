@@ -25,7 +25,24 @@ flowchart TD
 
 ## War
 
-[War シーケンス図](https://mermaid.live/edit#pako:eNqlU8tu00AU_ZVo1mlDEkhbL5Bokr4kVrCLvZj6EVskduRMiCrbEmNXaoKzKSKtQC2tRAVCoSmqQEgof3Nlq6z6C4ztPIEFqJZtzZx7zpm5M_daSDQkGXFIqRltUcUmST0t8XqKPY8q4F6DNwLvHOgw6JyGJ2dB70hILS09TK3Pgj-P_OCjLySi9TharIRdPzy5BOqD2w3OvwIdgDuI-V1wX2XDd2-Dgx9A34xlxVhWsqakYPQdaJ9Rw6vXNyPPSWilmGa3Nd0uV8A7Bu8zuBfgXUQi2ptfIt6eB15HWJDWjKZsb1TC_rd_40smbtubCVSOofFkY36yaYF3EMndy4VM6VU49IG-B_oB6D64bOzfjs6cxJuFGWpv3c1jP3479nZis1WZs4lOfz7J29EhO_nJ3QyCl-xmO8wyudOxw7Y1JfxnJsU7GEzS2GHiF2GPAj2eUScu0eb7X36vip1ZVbDvz7oYBv5p0PkkLLDjQoh-f-HfXLNzORRQGtVls441ifWHFal5RFS5LvOIY0MJm894xOsO4-EWMZ7s6SLiiNmS06jVkDCRSxqumriOOAXXmlO0LGnEMKdgzcCSzKYWInuNqBOrWpMwS9HQFa0a4S2zxmCVkEaTy2Si8HJVI2prd1k06pmmJkVtqz5fK2QKucIqzuXlwkoeP8jnJXE3u7aq5O5nFWnlXjaHkeOkkRyv_zhp-7j7nV9m3PVZ)
+```mermaid
+flowchart TD
+    A[ゲームの初期化] --> B[ゲーム開始]
+    B --> C[手札から場にカードを1枚出す]
+    C --> D{カードスコアの比較}
+    D --> |win|E[プレイヤーがカードをゲット]
+    D --> |lose|F[CPUがカードをゲット]
+    D --> |draw|G
+    E --> G
+    F --> G
+    G{山札のカード枚数 > 0} --> |true|H
+    G --> |false|I
+    H[山札から手札にカード1枚を加える] --> I
+    I{手札のカード枚数 > 0} --> |true|C
+    I --> |false|J{プレイヤーの所持枚数 > CPUの所持枚数}
+    J --> |true|K[プレイヤーの勝利]
+    J --> |false|L[プレイヤーの敗北]
+```
 
 ## Poker
 ```mermaid
